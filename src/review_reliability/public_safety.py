@@ -37,6 +37,14 @@ _FORBIDDEN_KEYS = {
     "sample_indices",
     "row_indices",
     "bootstrap_draws",
+    "truth_family_id",
+    "family_ids",
+    "left_index",
+    "right_index",
+    "pair_members",
+    "edge_list",
+    "component_members",
+    "text_examples",
 }
 
 

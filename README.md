@@ -16,7 +16,59 @@ model, or real-data performance claim.
 
 ## What this milestone establishes
 
-Package `0.7.0` extends evaluation contract `5.2` with capacity-family
+### Fuzzy-duplicate diagnostic: the detector failed adoption
+
+Package `0.8.0` adds a separate authored-synthetic failure analysis, not a
+better classifier or a new production split. An exhaustive character-trigram
+Jaccard candidate showed signal above two fixed negative controls, but no
+threshold in the `0.30`--`0.65` development grid met the minimum `0.95`
+component-pair precision rule. The fixed `0.45` point is illustrative—not
+selected, preregistered, admissible, or recommended.
+
+| Gate | Result | What the result means |
+|---|---:|---|
+| Artifact release gate | 13/13 checks passed | The report is deterministic, aggregate-only, contract-complete, order-invariant, negative-control checked, and public-safe. This is report-quality evidence, not detector validation. |
+| Synthetic adoption gate | 0/7 checks passed | No candidate threshold may replace the current token-set-equality split; the classifier, split manifests, and model metrics remain unchanged. |
+
+Each of four development and eight fixed benchmark seeds generates 300 authored
+rows: 60 two-row planted lineages, 60 contrast cases, and 120 background
+singletons. Every seed evaluates all 44,850 unordered pairs. The 60 planted
+positive pairs are deliberately different under normalized-exact and token-set
+equality, so those equality baselines have zero recall on this narrow challenge.
+The eight benchmark cases were inspected during method development and are not
+an untouched holdout; any future confirmatory claim requires newly frozen seeds.
+
+At the fixed illustrative threshold, the failure is not subtle:
+
+| Diagnostic across 8 benchmark seeds | Result |
+|---|---:|
+| Direct-pair precision / recall | 3.004% / 54.792% |
+| Direct false-positive rate / false positives per seed | 2.370% / 1,061.5 |
+| Component-pair precision / recall | 0.394% / 60.625% |
+| Exact planted-family recovery | 0.0% |
+| Impure duplicate components | 100.0% |
+| Rows inside impure components | 95.333% |
+| Contrast false merge: direct edge / component co-location | 69.167% / 80.313% |
+| Largest component / largest truth family | 60.0x--83.5x |
+
+In an extremely sparse pair universe, even the 2.37% direct false-positive rate
+creates roughly 1,062 false edges per seed, and transitive closure amplifies
+them into giant impure components. The observed pair and component diagnostics
+exceed their matched-random and label-permutation 99th-percentile envelopes,
+but those envelopes are heuristic controls, not p-values. Signal above a null
+does not make the detector usable. Ten-thousand-draw seed-resampling bands are
+reported only as descriptive sensitivity summaries—not confidence intervals or
+coverage guarantees.
+
+The standalone aggregate artifact is
+[`reports/fuzzy-duplicate-benchmark.json`](reports/fuzzy-duplicate-benchmark.json).
+It contains no source review, text example, row/pair/component member, user or
+product identifier, embedding, or trained model. It does not modify or prove
+fuzzy isolation of the current classifier evaluation.
+
+### Retained model-reliability contract
+
+The package retains the `0.7.0` evaluation contract `5.2` capacity-family
 uncertainty without adding source data or a larger model:
 
 - The canonical frozen fingerprint-group scoring rule now uses 20,000 common
@@ -253,7 +305,7 @@ evaluation plumbing for a hypothetical target whose label matures after predicti
 not an actual SLA.
 
 Chronology does not create cold-start isolation. Depending on the window,
-19.6%–37.1% of raw test rows reuse a near-text fingerprint seen in earlier history,
+19.6%–37.1% of raw test rows reuse a token-set-equality fingerprint seen in earlier history,
 97.1%–98.8% reuse a user group, and 100% reuse a product group. Those exposures are
 reported per window. Across 80 test-label-alignment placebos, mean ROC-AUC was
 0.503, AP/prevalence 1.065, and lift@10% 0.982 in the zero-day reference. Across
@@ -310,6 +362,10 @@ python -m review_reliability demo
 # Canonical report: five protocols, four rolling origins at authored 0/14/30-day
 # delays, pre-specified 5/10/20% capacities, 20,000 joint bootstrap draws, and placebos.
 python -m review_reliability benchmark
+
+# Separate authored-synthetic fuzzy reference. It is expected to pass the
+# artifact gate and fail the detector-adoption gate.
+python -m review_reliability fuzzy-benchmark
 ```
 
 Run the release gates:
@@ -320,9 +376,11 @@ pytest
 ```
 
 CI runs offline synthetic tests on Python 3.11, 3.12, and the canonical Python
-3.13.9 runtime recorded in the report. The Python 3.13.9 job also rebuilds the
-canonical aggregate report and requires a byte-for-byte match with the tracked
-artifact. No test or workflow downloads review data.
+3.13.9 runtime recorded in the model report. The Python 3.13.9 job rebuilds both
+aggregate reports and requires byte-for-byte matches with the tracked artifacts.
+It also builds a clean wheel, runs both benchmarks outside the source tree, and
+requires wheel outputs to match both tracked reports. No test or workflow
+downloads review data.
 
 ## Evaluation flow
 
@@ -345,6 +403,18 @@ validate label-free split fields
   -> validate and write aggregate-only JSON
 ```
 
+The fuzzy diagnostic is intentionally separate from that model path:
+
+```text
+generate authored planted lineages, contrast cases, and background singletons
+  -> use development seeds only for the stated threshold-selection rule
+  -> exhaustively score every benchmark-seed pair with character-trigram Jaccard
+  -> compare normalized-exact, token-set, matched-random, and label-shuffle controls
+  -> measure direct edges and transitive component impurity / fragmentation
+  -> pass the aggregate artifact gate
+  -> fail the detector-adoption gate and leave the existing split unchanged
+```
+
 Conflicting duplicate labels are retained and co-located for the
 fingerprint-group protocol. They are audited after the split; they never decide
 which rows are deleted or where a row is assigned.
@@ -352,9 +422,9 @@ which rows are deleted or where a row is assigned.
 ## Repository map
 
 ```text
-src/review_reliability/   data, splits, model, temporal, uncertainty, safety, CLI
-tests/                    leakage, metric, parity, stress, and safety gates
-reports/                  tracked aggregate-only synthetic benchmark
+src/review_reliability/   data, splits, model, fuzzy reference, uncertainty, safety, CLI
+tests/                    leakage, metric, component, parity, stress, and safety gates
+reports/                  two tracked aggregate-only authored-synthetic reports
 DATA_ACCESS.md            optional source access and rights caveats
 DATA_POLICY.md            public/private artifact boundary
 THIRD_PARTY_NOTICES.md    provenance, terms, and CC0 caveats
@@ -382,8 +452,12 @@ before attempting any separate private real-data study.
   establishes an optimal capacity.
 - The 14- and 30-day delays are authored sensitivity scenarios, not observed label
   latency, business SLAs, recommended embargoes, or validation of an operational target.
-- Token-set grouping is a transparent MVP approximation, not a scalable
-  semantic near-duplicate system.
+- The artifact gate validates report integrity, not duplicate-detector quality.
+  The tested character-trigram Jaccard reference failed its synthetic adoption
+  gate and does not establish fuzzy isolation for the current model split.
+- Token-set grouping remains an equality-only MVP, while the fuzzy reference is
+  exhaustive and quadratic. Neither is a scalable semantic near-duplicate
+  system, a MinHash/LSH result, or human-judged equivalence evidence.
 - A corrected split-first source audit exists privately, but data rights,
   target validity, and safe aggregation requirements still block any real-data
   metric.
@@ -397,7 +471,9 @@ before attempting any separate private real-data study.
    synthetic plumbing test until then.
 3. Add threshold sensitivity and an explicitly designed time-block uncertainty
    analysis once that target and its maturity process exist.
-4. Scale near-duplicate detection with MinHash/LSH and quantify false merges.
+4. Redesign the near-duplicate method, freeze new untouched confirmatory seeds,
+   add human-adjudicated equivalence evidence, and pass false-merge/component
+   gates before considering MinHash/LSH candidate-generation scale.
 5. Evaluate calibration transfer and recall under realistic prior drift.
 6. Add error slices only when they pass the documented small-cell and
    differencing checks.

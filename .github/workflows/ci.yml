@@ -42,12 +42,34 @@ jobs:
           PYTHONDONTWRITEBYTECODE: "1"
         run: python -m review_reliability demo --rows 600 --output reports/generated/ci-demo.json
 
-      - name: Rebuild canonical aggregate report
+      - name: Rebuild canonical aggregate reports from source
         if: matrix.python-version == '3.13.9'
         env:
           PYTHONDONTWRITEBYTECODE: "1"
-        run: python -m review_reliability benchmark --output "$RUNNER_TEMP/synthetic-benchmark.json"
+        run: |
+          python -m review_reliability benchmark --output "$RUNNER_TEMP/synthetic-benchmark.json"
+          python -m review_reliability fuzzy-benchmark --output "$RUNNER_TEMP/fuzzy-duplicate-benchmark.json"
 
-      - name: Verify canonical report is current
+      - name: Verify canonical source reports are current
         if: matrix.python-version == '3.13.9'
-        run: cmp reports/synthetic-benchmark.json "$RUNNER_TEMP/synthetic-benchmark.json"
+        run: |
+          cmp reports/synthetic-benchmark.json "$RUNNER_TEMP/synthetic-benchmark.json"
+          cmp reports/fuzzy-duplicate-benchmark.json "$RUNNER_TEMP/fuzzy-duplicate-benchmark.json"
+
+      - name: Build clean wheel
+        if: matrix.python-version == '3.13.9'
+        run: python -m pip wheel --no-deps . --wheel-dir "$RUNNER_TEMP/wheelhouse"
+
+      - name: Verify canonical reports from installed wheel
+        if: matrix.python-version == '3.13.9'
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -m venv --system-site-packages "$RUNNER_TEMP/wheel-venv"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -m pip install --force-reinstall --no-deps "$RUNNER_TEMP"/wheelhouse/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -c "from pathlib import Path; import review_reliability, sys; package = Path(review_reliability.__file__).resolve(); prefix = Path(sys.prefix).resolve(); assert prefix in package.parents, (package, prefix)"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -m review_reliability benchmark --output "$RUNNER_TEMP/synthetic-wheel.json"
+          "$RUNNER_TEMP/wheel-venv/bin/python" -m review_reliability fuzzy-benchmark --output "$RUNNER_TEMP/fuzzy-wheel.json"
+          cmp "$GITHUB_WORKSPACE/reports/synthetic-benchmark.json" "$RUNNER_TEMP/synthetic-wheel.json"
+          cmp "$GITHUB_WORKSPACE/reports/fuzzy-duplicate-benchmark.json" "$RUNNER_TEMP/fuzzy-wheel.json"

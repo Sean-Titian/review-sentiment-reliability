@@ -1,0 +1,3230 @@
+{
+  "artifact_contract_version": "1.0",
+  "artifact_release_gate": {
+    "checks": {
+      "aggregate_only_metadata_flags_are_consistent": true,
+      "all_fixture_contract_checks_pass": true,
+      "all_fixture_hashes_are_present_and_unique": true,
+      "bootstrap_contract_complete": true,
+      "development_and_evaluation_seeds_are_disjoint": true,
+      "equality_baselines_have_zero_fuzzy_recall": true,
+      "input_order_does_not_change_aggregate_diagnostics": true,
+      "negative_controls_fall_below_observed_diagnostics": true,
+      "negative_controls_use_benchmark_level_draws": true,
+      "public_safety_scan_passed": true,
+      "seed_lists_match_contract": true,
+      "threshold_grid_complete_for_every_seed": true,
+      "threshold_selection_uses_development_only": true
+    },
+    "enforced": true,
+    "passed": true
+  },
+  "artifact_scope": "aggregate_only_authored_synthetic_fuzzy_reference",
+  "detector_contract": {
+    "approximate_candidate_index_used": false,
+    "character_ngram_size": 3,
+    "evaluation_case_status": "fixed authored benchmark cases reviewed during method development; not an untouched holdout",
+    "fixed_illustrative_reference_threshold": 0.45,
+    "normalizer": "lowercase alphanumeric whitespace normalization",
+    "pair_universe": "every unordered pair within each seed fixture",
+    "reference_threshold_role": "fixed illustrative diagnostic point; not selected, preregistered, or admissible",
+    "representation": "set of unique padded character trigrams",
+    "semantic_similarity_claim": false,
+    "similarity": "exact Jaccard",
+    "threshold_grid": [
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65
+    ],
+    "top_k_limit": null
+  },
+  "equality_baselines": {
+    "normalized_exact": {
+      "false_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "predicted_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "recall": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "true_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      }
+    },
+    "token_set_equality": {
+      "false_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "predicted_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "recall": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "true_positive_pairs": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      }
+    }
+  },
+  "fixed_illustrative_reference_evaluation": {
+    "component_metrics": {
+      "b_cubed_f1": {
+        "max": 0.306410584,
+        "mean": 0.2731347956,
+        "min": 0.2420694236,
+        "runs": 8
+      },
+      "b_cubed_precision": {
+        "max": 0.1836831609,
+        "mean": 0.1606367577,
+        "min": 0.138922407,
+        "runs": 8
+      },
+      "b_cubed_recall": {
+        "max": 0.94,
+        "mean": 0.92125,
+        "min": 0.8966666667,
+        "runs": 8
+      },
+      "component_pair_f1": {
+        "max": 0.0093257719,
+        "mean": 0.0078343933,
+        "min": 0.0049171115,
+        "runs": 8
+      },
+      "component_pair_precision": {
+        "max": 0.0046984127,
+        "mean": 0.0039435017,
+        "min": 0.0024689616,
+        "runs": 8
+      },
+      "component_pair_recall": {
+        "max": 0.7,
+        "mean": 0.60625,
+        "min": 0.4833333333,
+        "runs": 8
+      },
+      "exact_family_recovery_share": {
+        "max": 0.0,
+        "mean": 0.0,
+        "min": 0.0,
+        "runs": 8
+      },
+      "family_nonfragmentation_recall": {
+        "max": 0.7,
+        "mean": 0.60625,
+        "min": 0.4833333333,
+        "runs": 8
+      },
+      "impure_component_share": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "runs": 8
+      },
+      "largest_component_to_truth_family_ratio": {
+        "max": 83.5,
+        "mean": 64.9375,
+        "min": 60.0,
+        "runs": 8
+      },
+      "rows_in_impure_component_share": {
+        "max": 0.96,
+        "mean": 0.9533333333,
+        "min": 0.9466666667,
+        "runs": 8
+      },
+      "rows_in_split_truth_family_share_all_rows": {
+        "max": 0.2066666667,
+        "mean": 0.1575,
+        "min": 0.12,
+        "runs": 8
+      },
+      "rows_in_split_truth_family_share_planted_family_rows": {
+        "max": 0.5166666667,
+        "mean": 0.39375,
+        "min": 0.3,
+        "runs": 8
+      }
+    },
+    "direct_pair_metrics": {
+      "f1": {
+        "max": 0.066439523,
+        "mean": 0.0569562562,
+        "min": 0.0480274443,
+        "runs": 8
+      },
+      "false_negative_pairs": {
+        "max": 32.0,
+        "mean": 27.125,
+        "min": 21.0,
+        "runs": 8
+      },
+      "false_positive_pairs": {
+        "max": 1083.0,
+        "mean": 1061.5,
+        "min": 1031.0,
+        "runs": 8
+      },
+      "false_positive_rate": {
+        "max": 0.0241795044,
+        "mean": 0.0236994865,
+        "min": 0.0230185309,
+        "runs": 8
+      },
+      "flagged_contrast_negative_pairs": {
+        "max": 86.0,
+        "mean": 83.0,
+        "min": 79.0,
+        "runs": 8
+      },
+      "precision": {
+        "max": 0.0350089767,
+        "mean": 0.0300399153,
+        "min": 0.0253164557,
+        "runs": 8
+      },
+      "recall": {
+        "max": 0.65,
+        "mean": 0.5479166667,
+        "min": 0.4666666667,
+        "runs": 8
+      }
+    },
+    "hard_negative_diagnostics": {
+      "component_colocation_false_merge_rate": {
+        "max": 0.85,
+        "mean": 0.803125,
+        "min": 0.7416666667,
+        "runs": 8
+      },
+      "direct_edge_false_merge_rate": {
+        "max": 0.7166666667,
+        "mean": 0.6916666667,
+        "min": 0.6583333333,
+        "runs": 8
+      }
+    },
+    "seeds": 8,
+    "threshold": 0.45,
+    "transformation_nonfragmentation": {
+      "clause_reorder": {
+        "max": 0.5833333333,
+        "mean": 0.40625,
+        "min": 0.1666666667,
+        "runs": 8
+      },
+      "context_deletion": {
+        "max": 0.5833333333,
+        "mean": 0.3541666667,
+        "min": 0.0833333333,
+        "runs": 8
+      },
+      "neutral_insertion": {
+        "max": 0.3333333333,
+        "mean": 0.2708333333,
+        "min": 0.1666666667,
+        "runs": 8
+      },
+      "phrase_substitution": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "runs": 8
+      },
+      "single_token_typo": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "runs": 8
+      }
+    }
+  },
+  "fixture_contract": {
+    "all_positive_pairs_required_to_be_fuzzy_only": true,
+    "background_singletons_per_seed": 120,
+    "contrast_negative_pairs_per_seed": 120,
+    "development_seed_count": 4,
+    "development_seeds": [
+      1701,
+      2903,
+      4111,
+      5323
+    ],
+    "evaluation_seed_count": 8,
+    "evaluation_seeds": [
+      6203,
+      7307,
+      8419,
+      9521,
+      10627,
+      11731,
+      12821,
+      13931
+    ],
+    "fixture_hashes_sha256": [
+      "ce61142c7cb38d00aa39a1cdec906cad739b439cb8cd2eeff9015c1387b359bb",
+      "1a43941b65aa4ed422cec7a147ad05a4ffec40f47c391d2d0ed4a262e71e3bd6",
+      "4b1eaca7a865ca70bfb86ee5bd47d0e376f6aa6951a3123ce63a68c25e1d79dd",
+      "c1a46269bb4e8a04e5accdcdfdb2e49de96b9efdbcb99ef0b1241afefa7bdd98",
+      "eab874658dac7fdfa19583e225b4e665b00a527eb7d0fa57feaf97035fe3d265",
+      "05561159ab4a3ce653af3910db2a77fc7a9d4df9d03565ee3078a87960388afb",
+      "52790f8594b8764b700579ce513d98309a32cc88a73e862a664e7f3242d15460",
+      "0e5cea6a4716ce39a113279f18bd856c70a4db26647d6298f9043c9acfad07c5",
+      "64a9fdde018dc9950255ea708aca00085e9766e177ee967f42deb579bbdbc76d",
+      "d6c9babb0f3366a52044b7449a7f575bd7bff2b37f77eacdbb59ff62e590c3c5",
+      "7fe9a83500f6e0f111fa2a82db7e71dbb6adb829a9f89a1c661c2fdb023a285b",
+      "5adb265a02d98c81e4852180073b8c0a9eaa6fed50c297306e93b1514ff35598"
+    ],
+    "fuzzy_positive_pairs_per_seed": 60,
+    "planted_duplicate_families_per_seed": 60,
+    "rows_per_seed": 300,
+    "truth_source": "Authored generation lineage fixed before text rendering; lineage denotes a shared generator case, not human semantic equivalence."
+  },
+  "interpretation": {
+    "component_impurity": "Transitive closure can amplify one bad edge, so component risk is reported beside direct-pair metrics.",
+    "diagnostic_only": true,
+    "existing_fingerprint_split_fuzzy_isolation_claim": false,
+    "existing_model_evaluation_unchanged": true,
+    "false_merge": "A direct edge or connected component joins different planted lineages.",
+    "false_split": "A planted lineage occupies more than one predicted connected component. The report separates all-row exposure from exposure among planted-family rows.",
+    "family_metric_naming": "Nonfragmentation means all members share a component even if that component is impure; exact recovery additionally requires no extra members.",
+    "generalization": "Results describe authored generator variation only; they are not semantic-duplicate accuracy, a scalable MinHash/LSH result, or a deployment threshold."
+  },
+  "limitations": [
+    "No Amazon or other source review row, metric, embedding, or trained artifact is used.",
+    "Planted lineage is generator provenance, not a human judgment of semantic equivalence, plagiarism, fraud, authorship, or moderation need.",
+    "The exhaustive all-pairs reference is quadratic and intentionally small; it does not demonstrate scalable candidate generation.",
+    "The threshold grid and error rates are conditional on authored vocabulary, transformations, hard negatives, and generator seeds.",
+    "The reported benchmark seeds have been inspected during method development; any future confirmatory adoption claim requires newly frozen, untouched generator seeds after the method and gates are fixed.",
+    "Seed-bootstrap bands are descriptive sensitivity summaries, not confidence intervals, and do not cover real language, future drift, generator misspecification, or threshold retraining.",
+    "The benchmark does not modify or prove fuzzy isolation of the model's current token-set-equality fingerprint split.",
+    "No causal, operational, staffing, safety, or business-value claim is supported."
+  ],
+  "negative_controls": {
+    "gate": {
+      "observed_component_precision_exceeds_permutation_p99": true,
+      "observed_component_recall_exceeds_permutation_p99": true,
+      "observed_direct_precision_exceeds_random_p99": true,
+      "observed_direct_recall_exceeds_random_p99": true
+    },
+    "interpretation": "Fixed benchmark-level diagnostic null envelopes, not p-values or calibrated hypothesis tests. Each draw is aggregated across the same evaluation seeds as the observed statistic. The random-pair control matches only direct edge count, not degree distribution or component topology.",
+    "matched_edge_count_random_pairs": {
+      "direct_pair_precision": {
+        "max": 0.0028470532,
+        "mean": 0.0013349533,
+        "min": 0.0003444026,
+        "p99": 0.002282715,
+        "runs": 1000
+      },
+      "direct_pair_recall": {
+        "max": 0.0520833333,
+        "mean": 0.0243520833,
+        "min": 0.00625,
+        "p99": 0.0416666667,
+        "runs": 1000
+      },
+      "draw_statistic": "equal-weight mean across all evaluation seeds",
+      "draws": 1000,
+      "envelope_quantile": 0.99,
+      "reference_threshold": 0.45,
+      "scope": "direct pairs only; edge count matched within each seed"
+    },
+    "truth_label_permutation": {
+      "component_pair_precision": {
+        "max": 0.0017183977,
+        "mean": 0.0013380197,
+        "min": 0.0010101234,
+        "p99": 0.0015918326,
+        "runs": 1000
+      },
+      "component_pair_recall": {
+        "max": 0.26875,
+        "mean": 0.2135979167,
+        "min": 0.1583333333,
+        "p99": 0.2520833333,
+        "runs": 1000
+      },
+      "draw_statistic": "equal-weight mean across all evaluation seeds",
+      "draws": 1000,
+      "envelope_quantile": 0.99,
+      "reference_threshold": 0.45
+    }
+  },
+  "row_level_details_included": false,
+  "seed_bootstrap_sensitivity": {
+    "common_resamples": true,
+    "confidence_interval_claim": false,
+    "draws": 10000,
+    "finite_sample_coverage_guarantee": false,
+    "interpretation": "A descriptive sensitivity band over eight authored generator seeds, not a confidence interval. Ten thousand resamples reduce Monte Carlo noise but do not create additional independent evidence or cover real language, generator misspecification, future drift, or threshold retraining.",
+    "interval_mass": 0.95,
+    "lower_quantile": 0.025,
+    "method": "descriptive percentile seed-resampling sensitivity band",
+    "metrics": [
+      "component_pair_precision",
+      "component_pair_recall"
+    ],
+    "points": {
+      "component_pair_precision": {
+        "estimate": 0.0039435017,
+        "lower": 0.0034011983,
+        "upper": 0.0044071825
+      },
+      "component_pair_recall": {
+        "estimate": 0.60625,
+        "lower": 0.5645833333,
+        "upper": 0.64375
+      }
+    },
+    "quantile_interpolation": "linear",
+    "reference_threshold": 0.45,
+    "seed_runs": 8,
+    "unit": "authored generator seed",
+    "upper_quantile": 0.975
+  },
+  "source_rows_included": false,
+  "source_trained_artifacts_included": false,
+  "synthetic_adoption_gate": {
+    "checks": {
+      "development_selection_found_admissible_threshold": false,
+      "evaluation_component_precision_min_at_least_0_95": false,
+      "evaluation_component_recall_mean_at_least_0_80": false,
+      "evaluation_exact_family_recovery_mean_at_least_0_80": false,
+      "every_hard_negative_kind_component_colocation_max_at_most_0_02": false,
+      "every_transformation_nonfragmentation_min_at_least_0_60": false,
+      "largest_component_no_more_than_twice_largest_truth_family": false
+    },
+    "model_split_replaced": false,
+    "passed": false,
+    "real_world_validation": false,
+    "status": "diagnostic_only_not_eligible_for_split_replacement"
+  },
+  "synthetic_data": true,
+  "threshold_selection": {
+    "candidates": [
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.0092899801,
+            "mean": 0.0092899801,
+            "min": 0.0092899801,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.0046666667,
+            "mean": 0.0046666667,
+            "min": 0.0046666667,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0026720107,
+            "mean": 0.0026720107,
+            "min": 0.0026720107,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0013377926,
+            "mean": 0.0013377926,
+            "min": 0.0013377926,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 150.0,
+            "mean": 150.0,
+            "min": 150.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0294045577,
+            "mean": 0.0284320736,
+            "min": 0.0277581745,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 1.0,
+            "mean": 0.5,
+            "min": 0.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 4132.0,
+            "mean": 4067.25,
+            "min": 3961.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.092252735,
+            "mean": 0.0908070998,
+            "min": 0.0884349185,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 120.0,
+            "mean": 120.0,
+            "min": 120.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0149216613,
+            "mean": 0.0144228525,
+            "min": 0.0140777857,
+            "runs": 4
+          },
+          "recall": {
+            "max": 1.0,
+            "mean": 0.9916666667,
+            "min": 0.9833333333,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.3,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.0092899801,
+            "mean": 0.0092899801,
+            "min": 0.0092899801,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.0046666667,
+            "mean": 0.0046666667,
+            "min": 0.0046666667,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0026720107,
+            "mean": 0.0026720107,
+            "min": 0.0026720107,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0013377926,
+            "mean": 0.0013377926,
+            "min": 0.0013377926,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 150.0,
+            "mean": 150.0,
+            "min": 150.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0361445783,
+            "mean": 0.0354616239,
+            "min": 0.0346504559,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 5.0,
+            "mean": 3.5,
+            "min": 3.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 3173.0,
+            "mean": 3070.75,
+            "min": 2991.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0708417057,
+            "mean": 0.0685588301,
+            "min": 0.0667782987,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 119.0,
+            "mean": 117.25,
+            "min": 116.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0184227537,
+            "mean": 0.0180712323,
+            "min": 0.0176470588,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.95,
+            "mean": 0.9416666667,
+            "min": 0.9166666667,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.9916666667,
+            "mean": 0.9770833333,
+            "min": 0.9666666667,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.35,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.0708099769,
+            "mean": 0.055605896,
+            "min": 0.0309747251,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.0367320261,
+            "mean": 0.0286720554,
+            "min": 0.0157309942,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 1.0,
+            "mean": 0.9883333333,
+            "min": 0.98,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0029557378,
+            "mean": 0.0028924573,
+            "min": 0.0028311727,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0014800562,
+            "mean": 0.0014484563,
+            "min": 0.0014176989,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 1.0,
+            "mean": 0.9416666667,
+            "min": 0.9,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 1.0,
+            "mean": 0.9416666667,
+            "min": 0.9,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 142.5,
+            "mean": 139.75,
+            "min": 136.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 1.0,
+            "mean": 0.9908333333,
+            "min": 0.98,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.04,
+            "mean": 0.0233333333,
+            "min": 0.0,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.1,
+            "mean": 0.0583333333,
+            "min": 0.0,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0469738031,
+            "mean": 0.044296896,
+            "min": 0.0390763766,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 16.0,
+            "mean": 10.75,
+            "min": 8.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 2148.0,
+            "mean": 2115.25,
+            "min": 2063.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0479571333,
+            "mean": 0.0472259433,
+            "min": 0.0460593883,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 107.0,
+            "mean": 104.25,
+            "min": 101.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0241411328,
+            "mean": 0.0227628117,
+            "min": 0.0200729927,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.8666666667,
+            "mean": 0.8208333333,
+            "min": 0.7333333333,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 1.0,
+            "mean": 0.9708333333,
+            "min": 0.95,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.8916666667,
+            "mean": 0.86875,
+            "min": 0.8416666667,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.4,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 1.0,
+            "mean": 0.9166666667,
+            "min": 0.8333333333,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 1.0,
+            "mean": 0.8541666667,
+            "min": 0.6666666667,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 1.0,
+            "mean": 0.9375,
+            "min": 0.9166666667,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.2790904048,
+            "mean": 0.2442047892,
+            "min": 0.1987696137,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.1646028857,
+            "mean": 0.1410948846,
+            "min": 0.1110424857,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 0.9466666667,
+            "mean": 0.9275,
+            "min": 0.9166666667,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0093234521,
+            "mean": 0.0078403956,
+            "min": 0.0064820271,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0046954009,
+            "mean": 0.0039453942,
+            "min": 0.003255401,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 0.7333333333,
+            "mean": 0.6375,
+            "min": 0.5833333333,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 0.7333333333,
+            "mean": 0.6375,
+            "min": 0.5833333333,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 69.0,
+            "mean": 62.625,
+            "min": 60.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 0.9633333333,
+            "mean": 0.9566666667,
+            "min": 0.9433333333,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.1666666667,
+            "mean": 0.145,
+            "min": 0.1066666667,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.4166666667,
+            "mean": 0.3625,
+            "min": 0.2666666667,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0645709431,
+            "mean": 0.0593508098,
+            "min": 0.0537037037,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 31.0,
+            "mean": 25.75,
+            "min": 22.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 1089.0,
+            "mean": 1057.5,
+            "min": 991.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0243134628,
+            "mean": 0.0236101808,
+            "min": 0.0221254744,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 87.0,
+            "mean": 85.25,
+            "min": 82.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0340196956,
+            "mean": 0.0313050747,
+            "min": 0.0284313725,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.6333333333,
+            "mean": 0.5708333333,
+            "min": 0.4833333333,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 0.8666666667,
+            "mean": 0.81875,
+            "min": 0.7916666667,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.725,
+            "mean": 0.7104166667,
+            "min": 0.6833333333,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.45,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 0.6666666667,
+            "mean": 0.5208333333,
+            "min": 0.4166666667,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 0.5833333333,
+            "mean": 0.4166666667,
+            "min": 0.25,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 0.5,
+            "mean": 0.25,
+            "min": 0.0833333333,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.4099544474,
+            "mean": 0.3847417666,
+            "min": 0.3624256806,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.2666118326,
+            "mean": 0.2454973404,
+            "min": 0.2271111111,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 0.9,
+            "mean": 0.8925,
+            "min": 0.8866666667,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0113186191,
+            "mean": 0.0092419226,
+            "min": 0.0070546737,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0057240985,
+            "mean": 0.0046682481,
+            "min": 0.003556285,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 0.5,
+            "mean": 0.4625,
+            "min": 0.4333333333,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 0.5,
+            "mean": 0.4625,
+            "min": 0.4333333333,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 59.0,
+            "mean": 53.0,
+            "min": 48.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 0.9466666667,
+            "mean": 0.9291666667,
+            "min": 0.9166666667,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.2266666667,
+            "mean": 0.215,
+            "min": 0.2,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.5666666667,
+            "mean": 0.5375,
+            "min": 0.5,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0887372014,
+            "mean": 0.0840168914,
+            "min": 0.0757097792,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 36.0,
+            "mean": 33.75,
+            "min": 32.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 567.0,
+            "mean": 539.25,
+            "min": 500.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0126590757,
+            "mean": 0.0120395177,
+            "min": 0.0111632061,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 77.0,
+            "mean": 75.25,
+            "min": 73.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0494296578,
+            "mean": 0.0464798439,
+            "min": 0.0418118467,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.4666666667,
+            "mean": 0.4375,
+            "min": 0.4,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 0.75,
+            "mean": 0.73125,
+            "min": 0.7166666667,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.6416666667,
+            "mean": 0.6270833333,
+            "min": 0.6083333333,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.5,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 0.25,
+            "mean": 0.1041666667,
+            "min": 0.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 0.25,
+            "mean": 0.125,
+            "min": 0.0833333333,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 0.25,
+            "mean": 0.0833333333,
+            "min": 0.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.5238807916,
+            "mean": 0.4985294553,
+            "min": 0.4597640039,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.3735555556,
+            "mean": 0.3486248751,
+            "min": 0.3115873016,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 0.88,
+            "mean": 0.8775,
+            "min": 0.8766666667,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0552220888,
+            "mean": 0.0461499951,
+            "min": 0.0394511149,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0297542044,
+            "mean": 0.0245720971,
+            "min": 0.02079566,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 0.4,
+            "mean": 0.3875,
+            "min": 0.3833333333,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 0.4,
+            "mean": 0.3875,
+            "min": 0.3833333333,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 18.0,
+            "mean": 15.75,
+            "min": 12.5,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 0.91,
+            "mean": 0.9075,
+            "min": 0.9033333333,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.2466666667,
+            "mean": 0.245,
+            "min": 0.24,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.6166666667,
+            "mean": 0.6125,
+            "min": 0.6,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0973630832,
+            "mean": 0.092390227,
+            "min": 0.0883534137,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 38.0,
+            "mean": 37.0,
+            "min": 36.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 435.0,
+            "mean": 415.25,
+            "min": 401.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0097119893,
+            "mean": 0.0092710426,
+            "min": 0.0089528913,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 73.0,
+            "mean": 72.25,
+            "min": 71.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0554272517,
+            "mean": 0.0525297965,
+            "min": 0.0502183406,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.4,
+            "mean": 0.3833333333,
+            "min": 0.3666666667,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 0.7,
+            "mean": 0.69375,
+            "min": 0.6916666667,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.6083333333,
+            "mean": 0.6020833333,
+            "min": 0.5916666667,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.55,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 1.0,
+            "min": 1.0,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 1.0,
+            "mean": 0.9375,
+            "min": 0.9166666667,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.5858201777,
+            "mean": 0.5734103681,
+            "min": 0.5621670573,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.4424444444,
+            "mean": 0.4283055556,
+            "min": 0.4167777778,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 0.8733333333,
+            "mean": 0.8675,
+            "min": 0.8633333333,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0896130346,
+            "mean": 0.081980558,
+            "min": 0.0770791075,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0510440835,
+            "mean": 0.0466593081,
+            "min": 0.0438799076,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 0.3666666667,
+            "mean": 0.3375,
+            "min": 0.3166666667,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0333333333,
+            "mean": 0.0083333333,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 0.3666666667,
+            "mean": 0.3375,
+            "min": 0.3166666667,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 0.9938271605,
+            "min": 0.975308642,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 5.5,
+            "mean": 4.625,
+            "min": 4.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 0.8766666667,
+            "mean": 0.8666666667,
+            "min": 0.86,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.2733333333,
+            "mean": 0.265,
+            "min": 0.2533333333,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.6833333333,
+            "mean": 0.6625,
+            "min": 0.6333333333,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0884955752,
+            "mean": 0.079433008,
+            "min": 0.0668151448,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 45.0,
+            "mean": 41.75,
+            "min": 40.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 406.0,
+            "mean": 381.25,
+            "min": 372.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0090645233,
+            "mean": 0.0085119446,
+            "min": 0.0083054253,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 68.0,
+            "mean": 66.75,
+            "min": 66.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.0510204082,
+            "mean": 0.0456890224,
+            "min": 0.0385604113,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.3333333333,
+            "mean": 0.3041666667,
+            "min": 0.25,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 0.65,
+            "mean": 0.6416666667,
+            "min": 0.6166666667,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.5666666667,
+            "mean": 0.55625,
+            "min": 0.55,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.6,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 1.0,
+            "mean": 0.9166666667,
+            "min": 0.8333333333,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 0.8333333333,
+            "mean": 0.7708333333,
+            "min": 0.6666666667,
+            "runs": 4
+          }
+        }
+      },
+      {
+        "component_metrics": {
+          "b_cubed_f1": {
+            "max": 0.6153717627,
+            "mean": 0.6015002066,
+            "min": 0.5895447365,
+            "runs": 4
+          },
+          "b_cubed_precision": {
+            "max": 0.4833333333,
+            "mean": 0.4680277778,
+            "min": 0.4561111111,
+            "runs": 4
+          },
+          "b_cubed_recall": {
+            "max": 0.8466666667,
+            "mean": 0.8416666667,
+            "min": 0.8333333333,
+            "runs": 4
+          },
+          "component_pair_f1": {
+            "max": 0.0610021786,
+            "mean": 0.0543298132,
+            "min": 0.0442477876,
+            "runs": 4
+          },
+          "component_pair_precision": {
+            "max": 0.0350877193,
+            "mean": 0.0312395632,
+            "min": 0.0255102041,
+            "runs": 4
+          },
+          "component_pair_recall": {
+            "max": 0.2333333333,
+            "mean": 0.2083333333,
+            "min": 0.1666666667,
+            "runs": 4
+          },
+          "exact_family_recovery_share": {
+            "max": 0.0333333333,
+            "mean": 0.0083333333,
+            "min": 0.0,
+            "runs": 4
+          },
+          "family_nonfragmentation_recall": {
+            "max": 0.2333333333,
+            "mean": 0.2083333333,
+            "min": 0.1666666667,
+            "runs": 4
+          },
+          "impure_component_share": {
+            "max": 1.0,
+            "mean": 0.9935064935,
+            "min": 0.974025974,
+            "runs": 4
+          },
+          "largest_component_to_truth_family_ratio": {
+            "max": 5.5,
+            "mean": 4.625,
+            "min": 4.0,
+            "runs": 4
+          },
+          "rows_in_impure_component_share": {
+            "max": 0.8066666667,
+            "mean": 0.7966666667,
+            "min": 0.7833333333,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_all_rows": {
+            "max": 0.3333333333,
+            "mean": 0.3166666667,
+            "min": 0.3066666667,
+            "runs": 4
+          },
+          "rows_in_split_truth_family_share_planted_family_rows": {
+            "max": 0.8333333333,
+            "mean": 0.7916666667,
+            "min": 0.7666666667,
+            "runs": 4
+          }
+        },
+        "direct_pair_metrics": {
+          "f1": {
+            "max": 0.0607476636,
+            "mean": 0.0543067372,
+            "min": 0.0428571429,
+            "runs": 4
+          },
+          "false_negative_pairs": {
+            "max": 51.0,
+            "mean": 48.25,
+            "min": 46.0,
+            "runs": 4
+          },
+          "false_positive_pairs": {
+            "max": 387.0,
+            "mean": 359.5,
+            "min": 345.0,
+            "runs": 4
+          },
+          "false_positive_rate": {
+            "max": 0.0086403215,
+            "mean": 0.0080263452,
+            "min": 0.0077026122,
+            "runs": 4
+          },
+          "flagged_contrast_negative_pairs": {
+            "max": 59.0,
+            "mean": 55.0,
+            "min": 52.0,
+            "runs": 4
+          },
+          "precision": {
+            "max": 0.035326087,
+            "mean": 0.0315344204,
+            "min": 0.025,
+            "runs": 4
+          },
+          "recall": {
+            "max": 0.2333333333,
+            "mean": 0.1958333333,
+            "min": 0.15,
+            "runs": 4
+          }
+        },
+        "hard_negative_diagnostics": {
+          "component_colocation_false_merge_rate": {
+            "max": 0.5666666667,
+            "mean": 0.5270833333,
+            "min": 0.5,
+            "runs": 4
+          },
+          "direct_edge_false_merge_rate": {
+            "max": 0.4916666667,
+            "mean": 0.4583333333,
+            "min": 0.4333333333,
+            "runs": 4
+          }
+        },
+        "seeds": 4,
+        "threshold": 0.65,
+        "transformation_nonfragmentation": {
+          "clause_reorder": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "context_deletion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "neutral_insertion": {
+            "max": 0.0,
+            "mean": 0.0,
+            "min": 0.0,
+            "runs": 4
+          },
+          "phrase_substitution": {
+            "max": 0.75,
+            "mean": 0.5416666667,
+            "min": 0.4166666667,
+            "runs": 4
+          },
+          "single_token_typo": {
+            "max": 0.5833333333,
+            "mean": 0.5,
+            "min": 0.4166666667,
+            "runs": 4
+          }
+        }
+      }
+    ],
+    "development_seeds": 4,
+    "evaluation_truth_or_metrics_used": false,
+    "no_admissible_threshold": true,
+    "selected_threshold": null,
+    "selection_rule": "Among grid values whose minimum development-seed component-pair precision is at least 0.95, choose the highest mean component-pair recall; break ties toward the higher threshold."
+  },
+  "threshold_sensitivity": [
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.0092899801,
+          "mean": 0.0092899801,
+          "min": 0.0092899801,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.0046666667,
+          "mean": 0.0046666667,
+          "min": 0.0046666667,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0026720107,
+          "mean": 0.0026720107,
+          "min": 0.0026720107,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0013377926,
+          "mean": 0.0013377926,
+          "min": 0.0013377926,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 150.0,
+          "mean": 150.0,
+          "min": 150.0,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0291616039,
+          "mean": 0.0280221808,
+          "min": 0.025974026,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 2.0,
+          "mean": 0.75,
+          "min": 0.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 4348.0,
+          "mean": 4113.0,
+          "min": 3995.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.09707524,
+          "mean": 0.0918285332,
+          "min": 0.0891940165,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 120.0,
+          "mean": 120.0,
+          "min": 120.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0147965475,
+          "mean": 0.0142128753,
+          "min": 0.0131638675,
+          "runs": 8
+        },
+        "recall": {
+          "max": 1.0,
+          "mean": 0.9875,
+          "min": 0.9666666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.3,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.0202199756,
+          "mean": 0.0114746677,
+          "min": 0.0092899801,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.0102132435,
+          "mean": 0.0057744258,
+          "min": 0.0046666667,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 1.0,
+          "mean": 0.9995833333,
+          "min": 0.9966666667,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0027260955,
+          "mean": 0.0026754059,
+          "min": 0.0026450875,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0013649082,
+          "mean": 0.0013394986,
+          "min": 0.0013243249,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 1.0,
+          "mean": 0.9979166667,
+          "min": 0.9833333333,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 1.0,
+          "mean": 0.9979166667,
+          "min": 0.9833333333,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 150.0,
+          "mean": 149.75,
+          "min": 148.5,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 1.0,
+          "mean": 0.9995833333,
+          "min": 0.9966666667,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.0066666667,
+          "mean": 0.0008333333,
+          "min": 0.0,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.0166666667,
+          "mean": 0.0020833333,
+          "min": 0.0,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0399728997,
+          "mean": 0.0365861878,
+          "min": 0.0349095525,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 5.0,
+          "mean": 2.875,
+          "min": 1.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 3092.0,
+          "mean": 3008.125,
+          "min": 2833.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0690332664,
+          "mean": 0.0671606385,
+          "min": 0.0632507256,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 118.0,
+          "mean": 116.75,
+          "min": 114.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0204011065,
+          "mean": 0.0186516844,
+          "min": 0.0177935943,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.9833333333,
+          "mean": 0.9520833333,
+          "min": 0.9166666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 1.0,
+          "mean": 0.9989583333,
+          "min": 0.9916666667,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.9833333333,
+          "mean": 0.9729166667,
+          "min": 0.95,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.35,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 1.0,
+          "mean": 0.9895833333,
+          "min": 0.9166666667,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.0951651782,
+          "mean": 0.0617377727,
+          "min": 0.0223409862,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.0500282828,
+          "mean": 0.0319886786,
+          "min": 0.0112975391,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.9933333333,
+          "mean": 0.985,
+          "min": 0.97,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.00290029,
+          "mean": 0.00276615,
+          "min": 0.002617742,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0014523237,
+          "mean": 0.0013851514,
+          "min": 0.0013106456,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.9666666667,
+          "mean": 0.925,
+          "min": 0.85,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.9666666667,
+          "mean": 0.925,
+          "min": 0.85,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 149.0,
+          "mean": 141.75,
+          "min": 136.5,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.9966666667,
+          "mean": 0.9908333333,
+          "min": 0.98,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.06,
+          "mean": 0.03,
+          "min": 0.0133333333,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.15,
+          "mean": 0.075,
+          "min": 0.0333333333,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0479323308,
+          "mean": 0.0448536887,
+          "min": 0.040834443,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 14.0,
+          "mean": 10.375,
+          "min": 7.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 2167.0,
+          "mean": 2104.125,
+          "min": 2017.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0483813351,
+          "mean": 0.046977562,
+          "min": 0.0450323733,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 106.0,
+          "mean": 103.0,
+          "min": 98.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0246615087,
+          "mean": 0.023052184,
+          "min": 0.0209758322,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.8833333333,
+          "mean": 0.8270833333,
+          "min": 0.7666666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.9833333333,
+          "mean": 0.9625,
+          "min": 0.925,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.8833333333,
+          "mean": 0.8583333333,
+          "min": 0.8166666667,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.4,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 1.0,
+          "mean": 0.9166666667,
+          "min": 0.8333333333,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 1.0,
+          "mean": 0.8229166667,
+          "min": 0.5,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 1.0,
+          "mean": 0.8854166667,
+          "min": 0.75,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.306410584,
+          "mean": 0.2731347956,
+          "min": 0.2420694236,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.1836831609,
+          "mean": 0.1606367577,
+          "min": 0.138922407,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.94,
+          "mean": 0.92125,
+          "min": 0.8966666667,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0093257719,
+          "mean": 0.0078343933,
+          "min": 0.0049171115,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0046984127,
+          "mean": 0.0039435017,
+          "min": 0.0024689616,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.7,
+          "mean": 0.60625,
+          "min": 0.4833333333,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.7,
+          "mean": 0.60625,
+          "min": 0.4833333333,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 83.5,
+          "mean": 64.9375,
+          "min": 60.0,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.96,
+          "mean": 0.9533333333,
+          "min": 0.9466666667,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.2066666667,
+          "mean": 0.1575,
+          "min": 0.12,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.5166666667,
+          "mean": 0.39375,
+          "min": 0.3,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.066439523,
+          "mean": 0.0569562562,
+          "min": 0.0480274443,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 32.0,
+          "mean": 27.125,
+          "min": 21.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 1083.0,
+          "mean": 1061.5,
+          "min": 1031.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0241795044,
+          "mean": 0.0236994865,
+          "min": 0.0230185309,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 86.0,
+          "mean": 83.0,
+          "min": 79.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0350089767,
+          "mean": 0.0300399153,
+          "min": 0.0253164557,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.65,
+          "mean": 0.5479166667,
+          "min": 0.4666666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.85,
+          "mean": 0.803125,
+          "min": 0.7416666667,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.7166666667,
+          "mean": 0.6916666667,
+          "min": 0.6583333333,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.45,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 0.5833333333,
+          "mean": 0.40625,
+          "min": 0.1666666667,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 0.5833333333,
+          "mean": 0.3541666667,
+          "min": 0.0833333333,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 0.3333333333,
+          "mean": 0.2708333333,
+          "min": 0.1666666667,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.398020591,
+          "mean": 0.3829274124,
+          "min": 0.3584375145,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.2555091249,
+          "mean": 0.2439285886,
+          "min": 0.2235754986,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.9033333333,
+          "mean": 0.89125,
+          "min": 0.8833333333,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0137187653,
+          "mean": 0.0091590567,
+          "min": 0.0069314849,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0069617106,
+          "mean": 0.0046279713,
+          "min": 0.0034936845,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.5166666667,
+          "mean": 0.45625,
+          "min": 0.4166666667,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.5166666667,
+          "mean": 0.45625,
+          "min": 0.4166666667,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 60.0,
+          "mean": 52.8125,
+          "min": 40.5,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.9266666667,
+          "mean": 0.9179166667,
+          "min": 0.91,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.2333333333,
+          "mean": 0.2175,
+          "min": 0.1933333333,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.5833333333,
+          "mean": 0.54375,
+          "min": 0.4833333333,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0980392157,
+          "mean": 0.0850250186,
+          "min": 0.077170418,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 36.0,
+          "mean": 33.375,
+          "min": 30.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 581.0,
+          "mean": 540.625,
+          "min": 520.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0129716455,
+          "mean": 0.0120702166,
+          "min": 0.0116097343,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 79.0,
+          "mean": 75.5,
+          "min": 74.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0543478261,
+          "mean": 0.0470210828,
+          "min": 0.0427046263,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.5,
+          "mean": 0.44375,
+          "min": 0.4,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.7583333333,
+          "mean": 0.728125,
+          "min": 0.7083333333,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.6583333333,
+          "mean": 0.6291666667,
+          "min": 0.6166666667,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.5,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 0.25,
+          "mean": 0.0729166667,
+          "min": 0.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 0.1666666667,
+          "mean": 0.09375,
+          "min": 0.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 0.25,
+          "mean": 0.1145833333,
+          "min": 0.0,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.5374064859,
+          "mean": 0.5108883607,
+          "min": 0.4873063793,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.3861746032,
+          "mean": 0.3606767076,
+          "min": 0.3364603175,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.8833333333,
+          "mean": 0.8766666667,
+          "min": 0.8666666667,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0759878419,
+          "mean": 0.0556078606,
+          "min": 0.0414937759,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0418060201,
+          "mean": 0.0300362631,
+          "min": 0.0221238938,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.4166666667,
+          "mean": 0.3833333333,
+          "min": 0.3333333333,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.4166666667,
+          "mean": 0.3833333333,
+          "min": 0.3333333333,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 16.0,
+          "mean": 11.1875,
+          "min": 7.0,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.9033333333,
+          "mean": 0.8920833333,
+          "min": 0.8833333333,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.2666666667,
+          "mean": 0.2466666667,
+          "min": 0.2333333333,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.6666666667,
+          "mean": 0.6166666667,
+          "min": 0.5833333333,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.1063829787,
+          "mean": 0.0898272788,
+          "min": 0.0763052209,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 41.0,
+          "mean": 37.75,
+          "min": 35.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 435.0,
+          "mean": 414.0,
+          "min": 385.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0097119893,
+          "mean": 0.0092431346,
+          "min": 0.0085956687,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 73.0,
+          "mean": 72.5,
+          "min": 72.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0609756098,
+          "mean": 0.0511108435,
+          "min": 0.0433789954,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.4166666667,
+          "mean": 0.3708333333,
+          "min": 0.3166666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.7083333333,
+          "mean": 0.6916666667,
+          "min": 0.6666666667,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.6083333333,
+          "mean": 0.6041666667,
+          "min": 0.6,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.55,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 0.0833333333,
+          "mean": 0.0104166667,
+          "min": 0.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 0.0833333333,
+          "mean": 0.0104166667,
+          "min": 0.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 1.0,
+          "min": 1.0,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 1.0,
+          "mean": 0.8958333333,
+          "min": 0.6666666667,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.5925838264,
+          "mean": 0.5782158593,
+          "min": 0.5585948587,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.4511111111,
+          "mean": 0.4352255291,
+          "min": 0.4136296296,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.8666666667,
+          "mean": 0.8616666667,
+          "min": 0.8533333333,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0840336134,
+          "mean": 0.0754926692,
+          "min": 0.0643863179,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0480769231,
+          "mean": 0.0430213405,
+          "min": 0.0366132723,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.3333333333,
+          "mean": 0.3083333333,
+          "min": 0.2666666667,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0333333333,
+          "mean": 0.0104166667,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.3333333333,
+          "mean": 0.3083333333,
+          "min": 0.2666666667,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 0.9918335979,
+          "min": 0.9743589744,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 6.0,
+          "mean": 4.8125,
+          "min": 4.0,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.8733333333,
+          "mean": 0.8516666667,
+          "min": 0.8333333333,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.2933333333,
+          "mean": 0.2766666667,
+          "min": 0.2666666667,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.7333333333,
+          "mean": 0.6916666667,
+          "min": 0.6666666667,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0863636364,
+          "mean": 0.0785858069,
+          "min": 0.0549682875,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 47.0,
+          "mean": 42.25,
+          "min": 41.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 400.0,
+          "mean": 375.0,
+          "min": 355.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0089305649,
+          "mean": 0.0083724046,
+          "min": 0.0079258763,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 69.0,
+          "mean": 66.625,
+          "min": 62.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.05,
+          "mean": 0.0453176174,
+          "min": 0.0314769976,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.3166666667,
+          "mean": 0.2958333333,
+          "min": 0.2166666667,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.65,
+          "mean": 0.6270833333,
+          "min": 0.5916666667,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.575,
+          "mean": 0.5552083333,
+          "min": 0.5166666667,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.6,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 1.0,
+          "mean": 0.8958333333,
+          "min": 0.75,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 0.8333333333,
+          "mean": 0.6458333333,
+          "min": 0.3333333333,
+          "runs": 8
+        }
+      }
+    },
+    {
+      "component_metrics": {
+        "b_cubed_f1": {
+          "max": 0.6237783375,
+          "mean": 0.6051099994,
+          "min": 0.5842127838,
+          "runs": 8
+        },
+        "b_cubed_precision": {
+          "max": 0.5033333333,
+          "mean": 0.4757857143,
+          "min": 0.4478412698,
+          "runs": 8
+        },
+        "b_cubed_recall": {
+          "max": 0.84,
+          "mean": 0.8320833333,
+          "min": 0.8166666667,
+          "runs": 8
+        },
+        "component_pair_f1": {
+          "max": 0.0550458716,
+          "mean": 0.0432364955,
+          "min": 0.021691974,
+          "runs": 8
+        },
+        "component_pair_precision": {
+          "max": 0.0319148936,
+          "mean": 0.0249904587,
+          "min": 0.0124688279,
+          "runs": 8
+        },
+        "component_pair_recall": {
+          "max": 0.2,
+          "mean": 0.1604166667,
+          "min": 0.0833333333,
+          "runs": 8
+        },
+        "exact_family_recovery_share": {
+          "max": 0.0166666667,
+          "mean": 0.0041666667,
+          "min": 0.0,
+          "runs": 8
+        },
+        "family_nonfragmentation_recall": {
+          "max": 0.2,
+          "mean": 0.1604166667,
+          "min": 0.0833333333,
+          "runs": 8
+        },
+        "impure_component_share": {
+          "max": 1.0,
+          "mean": 0.9966642946,
+          "min": 0.9863013699,
+          "runs": 8
+        },
+        "largest_component_to_truth_family_ratio": {
+          "max": 6.0,
+          "mean": 4.625,
+          "min": 4.0,
+          "runs": 8
+        },
+        "rows_in_impure_component_share": {
+          "max": 0.8266666667,
+          "mean": 0.7845833333,
+          "min": 0.7366666667,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_all_rows": {
+          "max": 0.3666666667,
+          "mean": 0.3358333333,
+          "min": 0.32,
+          "runs": 8
+        },
+        "rows_in_split_truth_family_share_planted_family_rows": {
+          "max": 0.9166666667,
+          "mean": 0.8395833333,
+          "min": 0.8,
+          "runs": 8
+        }
+      },
+      "direct_pair_metrics": {
+        "f1": {
+          "max": 0.0581113801,
+          "mean": 0.0459003767,
+          "min": 0.0226244344,
+          "runs": 8
+        },
+        "false_negative_pairs": {
+          "max": 55.0,
+          "mean": 50.375,
+          "min": 48.0,
+          "runs": 8
+        },
+        "false_positive_pairs": {
+          "max": 377.0,
+          "mean": 351.625,
+          "min": 336.0,
+          "runs": 8
+        },
+        "false_positive_rate": {
+          "max": 0.0084170574,
+          "mean": 0.0078505247,
+          "min": 0.0075016745,
+          "runs": 8
+        },
+        "flagged_contrast_negative_pairs": {
+          "max": 63.0,
+          "mean": 55.75,
+          "min": 51.0,
+          "runs": 8
+        },
+        "precision": {
+          "max": 0.0339943343,
+          "mean": 0.0267848309,
+          "min": 0.0130890052,
+          "runs": 8
+        },
+        "recall": {
+          "max": 0.2,
+          "mean": 0.1604166667,
+          "min": 0.0833333333,
+          "runs": 8
+        }
+      },
+      "hard_negative_diagnostics": {
+        "component_colocation_false_merge_rate": {
+          "max": 0.575,
+          "mean": 0.515625,
+          "min": 0.45,
+          "runs": 8
+        },
+        "direct_edge_false_merge_rate": {
+          "max": 0.525,
+          "mean": 0.4645833333,
+          "min": 0.425,
+          "runs": 8
+        }
+      },
+      "seeds": 8,
+      "threshold": 0.65,
+      "transformation_nonfragmentation": {
+        "clause_reorder": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "context_deletion": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "neutral_insertion": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "runs": 8
+        },
+        "phrase_substitution": {
+          "max": 0.8333333333,
+          "mean": 0.625,
+          "min": 0.3333333333,
+          "runs": 8
+        },
+        "single_token_typo": {
+          "max": 0.4166666667,
+          "mean": 0.1770833333,
+          "min": 0.0833333333,
+          "runs": 8
+        }
+      }
+    }
+  ]
+}

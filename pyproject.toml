@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "review-sentiment-reliability"
-version = "0.7.0"
-description = "Leakage-aware reliability evaluation for rating-proxy review text classification."
+version = "0.8.0"
+description = "Leakage-aware rating-proxy review evaluation with duplicate-risk audits."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"

@@ -1,4 +1,4 @@
-"""Command-line entry point for the synthetic reliability benchmark."""
+"""Command-line entry point for public-safe synthetic reliability diagnostics."""
 
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from review_reliability.evaluation import (
     PERMUTATION_DRAWS_PER_SPLIT,
     run_synthetic_benchmark,
 )
+from review_reliability.near_duplicates import fuzzy_duplicate_reference_benchmark
 from review_reliability.public_safety import assert_aggregate_report_safe
 from review_reliability.uncertainty import DEFAULT_BOOTSTRAP_DRAWS
 
@@ -62,24 +63,38 @@ def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="review-reliability",
         description=(
-            "Run a public-safe synthetic reliability benchmark for a rating-proxy text model."
+            "Run public-safe synthetic model-reliability or fuzzy-duplicate diagnostics."
         ),
     )
-    parser.add_argument("command", choices=("benchmark", "demo"))
-    parser.add_argument("--rows", type=int, default=None)
-    parser.add_argument("--synthetic-seed", type=int, default=20260828)
-    parser.add_argument("--evaluation-seeds", type=_parse_seeds, default=(1103, 2909, 4703))
-    parser.add_argument(
-        "--permutation-draws",
-        type=int,
-        default=PERMUTATION_DRAWS_PER_SPLIT,
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    def add_model_options(command: argparse.ArgumentParser) -> None:
+        command.add_argument("--rows", type=int, default=None)
+        command.add_argument("--synthetic-seed", type=int, default=20260828)
+        command.add_argument(
+            "--evaluation-seeds",
+            type=_parse_seeds,
+            default=(1103, 2909, 4703),
+        )
+        command.add_argument(
+            "--permutation-draws",
+            type=int,
+            default=PERMUTATION_DRAWS_PER_SPLIT,
+        )
+        command.add_argument(
+            "--bootstrap-draws",
+            type=int,
+            default=DEFAULT_BOOTSTRAP_DRAWS,
+        )
+        command.add_argument("--output", type=Path, default=None)
+
+    add_model_options(commands.add_parser("benchmark"))
+    add_model_options(commands.add_parser("demo"))
+    fuzzy = commands.add_parser(
+        "fuzzy-benchmark",
+        help="Write the fixed authored-synthetic fuzzy detector diagnostic.",
     )
-    parser.add_argument(
-        "--bootstrap-draws",
-        type=int,
-        default=DEFAULT_BOOTSTRAP_DRAWS,
-    )
-    parser.add_argument("--output", type=Path, default=None)
+    fuzzy.add_argument("--output", type=Path, default=None)
     return parser
 
 
@@ -87,6 +102,24 @@ def main(argv: list[str] | None = None) -> int:
     """Run the selected synthetic-only workflow."""
 
     args = _build_parser().parse_args(argv)
+    if args.command == "fuzzy-benchmark":
+        report = fuzzy_duplicate_reference_benchmark(enforce_release_gate=True)
+        output = args.output or Path("reports/fuzzy-duplicate-benchmark.json")
+        write_aggregate_report(report, output)
+        reference = report["fixed_illustrative_reference_evaluation"]
+        component = reference["component_metrics"]
+        adoption_status = (
+            "passed" if report["synthetic_adoption_gate"]["passed"] else "failed"
+        )
+        print(f"Synthetic fuzzy-reference diagnostic complete; adoption gate {adoption_status}.")
+        print(
+            "Component precision / recall / exact-family recovery: "
+            f"{component['component_pair_precision']['mean']:.4f} / "
+            f"{component['component_pair_recall']['mean']:.4f} / "
+            f"{component['exact_family_recovery_share']['mean']:.4f}"
+        )
+        return 0
+
     demo = args.command == "demo"
     n_rows = args.rows if args.rows is not None else (600 if demo else 2400)
     seeds = args.evaluation_seeds if not demo else args.evaluation_seeds[:1]

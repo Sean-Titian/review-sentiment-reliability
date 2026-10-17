@@ -1,10 +1,12 @@
 from __future__ import annotations
 
 import json
+import tomllib
 from pathlib import Path
 
 import pytest
 
+from review_reliability import __version__
 from review_reliability.public_safety import assert_aggregate_report_safe
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -93,6 +95,11 @@ def test_repository_ignore_rules_cover_common_private_data_and_model_formats() -
         assert pattern in ignore_text
 
 
+def test_public_package_version_is_synchronized() -> None:
+    metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+    assert metadata["project"]["version"] == __version__ == "0.8.0"
+
+
 @pytest.mark.parametrize(
     "forbidden_key",
     (
@@ -102,6 +109,14 @@ def test_repository_ignore_rules_cover_common_private_data_and_model_formats() -
         "sample_indices",
         "row_indices",
         "bootstrap_draws",
+        "truth_family_id",
+        "family_ids",
+        "left_index",
+        "right_index",
+        "pair_members",
+        "edge_list",
+        "component_members",
+        "text_examples",
     ),
 )
 def test_report_safety_rejects_bootstrap_rows_or_cluster_keys(forbidden_key: str) -> None:
@@ -309,4 +324,46 @@ def test_tracked_synthetic_benchmark_is_aggregate_safe() -> None:
         return set()
 
     assert "pr_auc_attention" not in keys(report)
+    assert_aggregate_report_safe(report)
+
+
+def test_tracked_fuzzy_benchmark_is_aggregate_safe_and_rejects_adoption() -> None:
+    report_path = ROOT / "reports" / "fuzzy-duplicate-benchmark.json"
+    assert report_path.exists()
+    report = json.loads(report_path.read_text(encoding="utf-8"))
+    assert report["artifact_contract_version"] == "1.0"
+    assert report["artifact_scope"] == (
+        "aggregate_only_authored_synthetic_fuzzy_reference"
+    )
+    assert report["synthetic_data"] is True
+    assert report["source_rows_included"] is False
+    assert report["source_trained_artifacts_included"] is False
+    assert report["row_level_details_included"] is False
+
+    artifact_gate = report["artifact_release_gate"]
+    assert artifact_gate["enforced"] is True
+    assert artifact_gate["passed"] is True
+    assert len(artifact_gate["checks"]) == 13
+    assert all(artifact_gate["checks"].values())
+
+    adoption = report["synthetic_adoption_gate"]
+    assert adoption["passed"] is False
+    assert not any(adoption["checks"].values())
+    assert adoption["status"] == "diagnostic_only_not_eligible_for_split_replacement"
+    assert adoption["model_split_replaced"] is False
+    assert adoption["real_world_validation"] is False
+    assert report["threshold_selection"]["selected_threshold"] is None
+    assert report["threshold_selection"]["no_admissible_threshold"] is True
+
+    detector = report["detector_contract"]
+    assert detector["semantic_similarity_claim"] is False
+    assert "not selected" in detector["reference_threshold_role"]
+    assert "not an untouched holdout" in detector["evaluation_case_status"]
+    assert report["interpretation"]["existing_model_evaluation_unchanged"] is True
+    assert (
+        report["interpretation"][
+            "existing_fingerprint_split_fuzzy_isolation_claim"
+        ]
+        is False
+    )
     assert_aggregate_report_safe(report)
